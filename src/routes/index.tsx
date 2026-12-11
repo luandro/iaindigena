@@ -1,23 +1,39 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Plus, Minus, ArrowUp } from "lucide-react";
+import { useState } from "react";
+import { Header } from "@/components/site/header";
+import { ArtLayer, ArtScene } from "@/components/site/art-layer";
+import { Diagram } from "@/components/site/diagram";
+import { BlogList } from "@/components/site/blog-list";
+import { Button } from "@/components/ui/button";
+import { art } from "@/config/art";
+import { chapterOrder, chapterDiagram } from "@/config/diagrams";
+import { useI18n } from "@/content/i18n";
+import { pt } from "@/content/locales/pt";
+import { orderedPosts, posts } from "@/content/blog";
+import type { MethodBlock } from "@/content/types";
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: pt.meta.title }, { name: "description", content: pt.meta.description }, { property: "og:title", content: pt.meta.title }, { property: "og:description", content: pt.meta.description }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function MethodRow({ block, number }: { block: MethodBlock; number: string }) {
+  const { t } = useI18n(); const [open, setOpen] = useState(false);
+  const id = `method-${number}`;
+  return <article className="method-row"><span className="row-number">{number}</span><div><h3>{block.title}</h3><p>{block.summary}</p><Button variant="link" className="read-more" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>{open ? t.method.readLess : t.method.readMore}{open ? <Minus /> : <Plus />}</Button><div id={id} hidden={!open} className="method-full">{block.full.map((p, i) => <p key={i}>{p}</p>)}</div></div></article>;
+}
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  const { t, lang } = useI18n();
+  return <><Header home /><main id="main">
+    <section className="hero" aria-labelledby="invitation-title">
+      <ArtScene slots={art.hero} className="hero-art" />
+      <div className="hero-content"><p className="eyebrow"><span className="small-star" aria-hidden="true">✳</span>{t.hero.eyebrow}</p><h1 id="invitation-title">{t.hero.title}</h1><p className="hero-project">{t.hero.project}</p><p className="hero-subtitle">{t.hero.subtitle}</p><p className="hero-invitation">{t.hero.invitation}</p><a className="scroll-invitation" href="#about"><span className="scroll-icon"><ArrowDown size={19} /></span>{t.hero.scrollHint}</a></div>
+      <span className="hero-edition" aria-hidden="true">01 — PSP</span>
+    </section>
+    <section id="about" className="about-section section-shell"><ArtScene slots={art.about} /><div className="section-inner about-layout"><div><p className="eyebrow">Portal sem Porteiras</p><h2>{t.about.title}</h2></div><p className="about-copy">{t.about.body}</p></div></section>
+    <div className="pattern-divider"><ArtLayer slot={art.divider} /></div>
+    <div id="chapters">{chapterOrder.map((id, i) => { const chapter = t.chapters[id]; const diagram = chapterDiagram[id]; return <section key={id} id={id} className={`chapter section-shell chapter-${i}`}><ArtScene slots={art.chapters[id] ?? []} /><div className="section-inner chapter-layout"><div className="chapter-heading"><span className="chapter-number">0{i + 1}</span><p className="eyebrow">{t.chapterLabel} {i + 1}</p><h2>{chapter.title}</h2><div className="chapter-rule" /></div><div className="chapter-body"><div className="body-copy">{chapter.before.map((p, j) => <p key={j}>{p}</p>)}</div>{diagram && <Diagram id={diagram} />}<div className="body-copy">{chapter.after.map((p, j) => <p key={j}>{p}</p>)}</div><div className="questions"><p className="eyebrow">{t.questionsLabel}</p>{chapter.questions.map((q, j) => <p key={j}>{q}</p>)}</div>{chapter.closing && <p className="closing-copy">{chapter.closing}</p>}</div></div></section>; })}</div>
+    <section id="method" className="method-section section-shell"><ArtScene slots={art.method} /><div className="section-inner"><p className="eyebrow">PSP · IA Indígena Soberana</p><h2>{t.method.title}</h2><p className="section-intro">{t.method.intro}</p><div className="method-list"><MethodRow number="01" block={t.method.psp} /><MethodRow number="02" block={t.method.project} /><MethodRow number="03" block={t.method.meeting} /></div></div></section>
+    <section id="blog" className="blog-section section-shell"><div className="section-inner"><div className="section-title-row"><div><h2>{t.blog.title}</h2><p className="section-intro">{t.blog.intro}</p></div><Button asChild variant="link"><Link to="/blog">{t.blog.seeAll}<ArrowUpRight /></Link></Button></div><BlogList posts={orderedPosts(posts, lang, 6)} /></div></section>
+    <section id="readings" className="readings-section section-shell"><div className="section-inner"><h2>{t.readings.title}</h2><p className="section-intro">{t.readings.intro}</p><div className="readings-list">{t.readings.items.map((r, i) => <article className="reading" key={i}><span className="row-number">0{i + 1}</span><div><h3>{r.title}</h3><p>{r.description}</p><p className="citation">{r.citation}</p></div>{r.url && <Button asChild variant="ghost" size="icon"><a href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${t.readings.open}: ${r.title}`}><ArrowUpRight /></a></Button>}</article>)}</div><p className="disclaimer">{t.readings.disclaimer}</p>{t.reviewNote && <p className="review-note">{t.reviewNote}</p>}</div></section>
+  </main><footer className="site-footer"><p>{t.readings.footer}</p><a href="#main" aria-label={t.hero.title}><ArrowUp size={20} /></a></footer>{art.pageTexture && <ArtLayer slot={art.pageTexture} className="page-texture" />}</>;
 }

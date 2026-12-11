@@ -7,6 +7,7 @@
 // the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
+import { readdirSync } from "node:fs";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
@@ -14,5 +15,7 @@ export default defineConfig({
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    pages: [{ path: "/" }, { path: "/blog" }, ...readdirSync(new URL("./src/content/posts", import.meta.url)).filter(file => file.endsWith(".md")).map(file => ({ path: `/blog/${file.replace(/\.md$/, "")}` }))],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
