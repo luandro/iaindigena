@@ -4,8 +4,6 @@ Estas preguntas son una invitación. Cada persona puede responder hablando, dibu
 
 ## after
 
-
-
 ## questions
 
 ¿Quiénes somos? ¿Qué traemos a este encuentro?

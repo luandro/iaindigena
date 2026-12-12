@@ -7,6 +7,7 @@ language: "pt"
 tags: ["Bem Viver"]
 sample: true
 ---
+
 Esta é uma **publicação de exemplo**, a ser substituída pelos registros da equipe.
 
 ## A vida no centro

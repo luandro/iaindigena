@@ -86,7 +86,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Encontro de saberes — Associação Portal sem Porteiras" },
       { name: "author", content: "Associação Portal sem Porteiras" },
       { property: "og:title", content: "IA Indígena Soberana" },
-      { property: "og:description", content: "Encontro de saberes — Associação Portal sem Porteiras" },
+      {
+        property: "og:description",
+        content: "Encontro de saberes — Associação Portal sem Porteiras",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -124,7 +127,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <I18nProvider><Outlet /></I18nProvider>
+      <I18nProvider>
+        <Outlet />
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

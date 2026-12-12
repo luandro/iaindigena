@@ -7,6 +7,7 @@ language: "pt"
 tags: ["Território", "Soberania"]
 sample: true
 ---
+
 Esta é uma **publicação de exemplo**. O texto não representa os saberes de um povo específico nem relata uma atividade realizada.
 
 ## Decidir juntos

@@ -60,25 +60,47 @@ export const grainTexture = svg(
 const icon = (body: string) => svg("0 0 64 64", body);
 export const icons = {
   /** three gathered seeds */
-  gathering: icon(`<g fill="currentColor"><ellipse cx="32" cy="22" rx="9" ry="10"/><ellipse cx="17" cy="36" rx="8" ry="9" opacity=".7"/><ellipse cx="47" cy="36" rx="8" ry="9" opacity=".7"/><path d="M10 56c4-10 14-14 22-14s18 4 22 14z" opacity=".45"/></g>`),
+  gathering: icon(
+    `<g fill="currentColor"><ellipse cx="32" cy="22" rx="9" ry="10"/><ellipse cx="17" cy="36" rx="8" ry="9" opacity=".7"/><ellipse cx="47" cy="36" rx="8" ry="9" opacity=".7"/><path d="M10 56c4-10 14-14 22-14s18 4 22 14z" opacity=".45"/></g>`,
+  ),
   /** concentric sound ripples */
-  ripples: icon(`<g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M14 22c-6 6-6 14 0 20"/><path d="M50 22c6 6 6 14 0 20"/><path d="M22 27c-3 3-3 7 0 10" opacity=".7"/><path d="M42 27c3 3 3 7 0 10" opacity=".7"/></g><circle cx="32" cy="32" r="6" fill="currentColor"/>`),
+  ripples: icon(
+    `<g stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M14 22c-6 6-6 14 0 20"/><path d="M50 22c6 6 6 14 0 20"/><path d="M22 27c-3 3-3 7 0 10" opacity=".7"/><path d="M42 27c3 3 3 7 0 10" opacity=".7"/></g><circle cx="32" cy="32" r="6" fill="currentColor"/>`,
+  ),
   /** two overlapping leaves, open hands */
-  leaves: icon(`<g fill="currentColor"><path d="M30 54C14 48 8 30 14 12c14 6 22 22 16 42z" opacity=".75"/><path d="M34 54c16-6 22-24 16-42-14 6-22 22-16 42z"/></g>`),
+  leaves: icon(
+    `<g fill="currentColor"><path d="M30 54C14 48 8 30 14 12c14 6 22 22 16 42z" opacity=".75"/><path d="M34 54c16-6 22-24 16-42-14 6-22 22-16 42z"/></g>`,
+  ),
   /** a spoken word: soft speech blob */
-  voice: icon(`<path fill="currentColor" d="M12 30c0-11 9-18 20-18s20 7 20 18-9 18-20 18c-3 0-6 0-8-1l-10 5 3-9c-3-3-5-8-5-13z"/><g fill="var(--card)"><circle cx="24" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="40" cy="30" r="2.5"/></g>`),
+  voice: icon(
+    `<path fill="currentColor" d="M12 30c0-11 9-18 20-18s20 7 20 18-9 18-20 18c-3 0-6 0-8-1l-10 5 3-9c-3-3-5-8-5-13z"/><g fill="var(--card)"><circle cx="24" cy="30" r="2.5"/><circle cx="32" cy="30" r="2.5"/><circle cx="40" cy="30" r="2.5"/></g>`,
+  ),
   /** hills and a sun: territory */
-  land: icon(`<circle cx="44" cy="20" r="7" fill="currentColor" opacity=".6"/><path fill="currentColor" d="M4 52c8-14 16-20 24-20s12 6 18 6 10-4 14-4v18z"/>`),
+  land: icon(
+    `<circle cx="44" cy="20" r="7" fill="currentColor" opacity=".6"/><path fill="currentColor" d="M4 52c8-14 16-20 24-20s12 6 18 6 10-4 14-4v18z"/>`,
+  ),
   /** spiral: study, inquiry */
-  spiral: icon(`<path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M32 32c0-3 4-4 6-1 3 4-1 10-7 10-8 0-12-8-9-15 4-9 16-11 23-4 9 9 5 25-8 29"/>`),
+  spiral: icon(
+    `<path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M32 32c0-3 4-4 6-1 3 4-1 10-7 10-8 0-12-8-9-15 4-9 16-11 23-4 9 9 5 25-8 29"/>`,
+  ),
   /** a small hearth: something running close by */
-  hearth: icon(`<path fill="currentColor" d="M32 8c6 10 14 14 14 26a14 14 0 0 1-28 0c0-8 6-12 8-18 2 5 4 7 6 8 0-6-2-10 0-16z"/><path fill="currentColor" opacity=".4" d="M10 54h44v4H10z"/>`),
+  hearth: icon(
+    `<path fill="currentColor" d="M32 8c6 10 14 14 14 26a14 14 0 0 1-28 0c0-8 6-12 8-18 2 5 4 7 6 8 0-6-2-10 0-16z"/><path fill="currentColor" opacity=".4" d="M10 54h44v4H10z"/>`,
+  ),
   /** a seed held inside a shell: protection */
-  shell: icon(`<path fill="currentColor" opacity=".45" d="M32 6c14 6 22 10 22 24 0 14-10 24-22 28C20 54 10 44 10 30 10 16 18 12 32 6z"/><ellipse cx="32" cy="32" rx="8" ry="11" fill="currentColor"/>`),
+  shell: icon(
+    `<path fill="currentColor" opacity=".45" d="M32 6c14 6 22 10 22 24 0 14-10 24-22 28C20 54 10 44 10 30 10 16 18 12 32 6z"/><ellipse cx="32" cy="32" rx="8" ry="11" fill="currentColor"/>`,
+  ),
   /** a circle of stones: collective decision */
-  circle: icon(`<g fill="currentColor"><circle cx="32" cy="12" r="5"/><circle cx="51" cy="26" r="5" opacity=".8"/><circle cx="44" cy="49" r="5" opacity=".7"/><circle cx="20" cy="49" r="5" opacity=".7"/><circle cx="13" cy="26" r="5" opacity=".8"/><circle cx="32" cy="32" r="3" opacity=".5"/></g>`),
+  circle: icon(
+    `<g fill="currentColor"><circle cx="32" cy="12" r="5"/><circle cx="51" cy="26" r="5" opacity=".8"/><circle cx="44" cy="49" r="5" opacity=".7"/><circle cx="20" cy="49" r="5" opacity=".7"/><circle cx="13" cy="26" r="5" opacity=".8"/><circle cx="32" cy="32" r="3" opacity=".5"/></g>`,
+  ),
   /** a sprout */
-  sprout: icon(`<path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M32 58V30"/><path fill="currentColor" d="M32 32C30 18 20 12 8 14c2 12 12 20 24 18z"/><path fill="currentColor" opacity=".7" d="M32 26c2-10 10-16 22-14-2 10-10 16-22 14z"/>`),
+  sprout: icon(
+    `<path stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M32 58V30"/><path fill="currentColor" d="M32 32C30 18 20 12 8 14c2 12 12 20 24 18z"/><path fill="currentColor" opacity=".7" d="M32 26c2-10 10-16 22-14-2 10-10 16-22 14z"/>`,
+  ),
   /** woven basket weave: tools that support */
-  weave: icon(`<g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 22c8-6 14 6 22 0s14 6 22 0"/><path d="M10 34c8-6 14 6 22 0s14 6 22 0" opacity=".75"/><path d="M10 46c8-6 14 6 22 0s14 6 22 0" opacity=".5"/></g>`),
+  weave: icon(
+    `<g stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 22c8-6 14 6 22 0s14 6 22 0"/><path d="M10 34c8-6 14 6 22 0s14 6 22 0" opacity=".75"/><path d="M10 46c8-6 14 6 22 0s14 6 22 0" opacity=".5"/></g>`,
+  ),
 };

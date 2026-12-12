@@ -4,8 +4,6 @@ These questions are an invitation. Each person can answer by speaking, drawing, 
 
 ## after
 
-
-
 ## questions
 
 Who are we? What do we bring to this gathering?

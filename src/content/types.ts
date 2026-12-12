@@ -29,7 +29,14 @@ export type Copy = {
     language: string;
     skip: string;
   };
-  hero: { eyebrow: string; title: string; project: string; subtitle: string; invitation: string; scrollHint: string };
+  hero: {
+    eyebrow: string;
+    title: string;
+    project: string;
+    subtitle: string;
+    invitation: string;
+    scrollHint: string;
+  };
   about: { title: string; body: string };
   chapterLabel: string;
   questionsLabel: string;
@@ -69,7 +76,14 @@ export type Copy = {
     by: string;
     notFound: string;
   };
-  readings: { title: string; intro: string; items: Reading[]; disclaimer: string; footer: string; open: string };
+  readings: {
+    title: string;
+    intro: string;
+    items: Reading[];
+    disclaimer: string;
+    footer: string;
+    open: string;
+  };
   reviewNote?: string;
 };
 

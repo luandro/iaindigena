@@ -1,6 +1,10 @@
 import type { Copy, DeepPartial } from "./types";
 
-const files = import.meta.glob<string>("./narrative/*/*.md", { query: "?raw", import: "default", eager: true });
+const files = import.meta.glob<string>("./narrative/*/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 /** Stable section names are independent of translated visible headings. */
 export function parseNarrative(source: string): Record<string, string[]> {
@@ -8,7 +12,12 @@ export function parseNarrative(source: string): Record<string, string[]> {
   let key = "";
   let lines: string[] = [];
   const flush = () => {
-    if (key) sections[key] = lines.join("\n").trim().split(/\n\s*\n/).filter(block => block.trim());
+    if (key)
+      sections[key] = lines
+        .join("\n")
+        .trim()
+        .split(/\n\s*\n/)
+        .filter((block) => block.trim());
     lines = [];
   };
   for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
@@ -38,7 +47,10 @@ export function narrativeSections(locale: string, name: string): Record<string, 
 }
 
 /** Keep prose out of the typed labels while preserving the existing display contract. */
-export function withNarrative<T extends DeepPartial<Copy>>(locale: string, labels: T): T & DeepPartial<Copy> {
+export function withNarrative<T extends DeepPartial<Copy>>(
+  locale: string,
+  labels: T,
+): T & DeepPartial<Copy> {
   const section = (name: string) => narrativeSections(locale, name);
   const text = (name: string, key: string) => section(name)[key]?.join("\n\n") ?? "";
   const chapter = (name: keyof Copy["chapters"]) => ({
@@ -49,15 +61,32 @@ export function withNarrative<T extends DeepPartial<Copy>>(locale: string, label
     ...(section(name)["closing"]?.length ? { closing: text(name, "closing") } : {}),
   });
   const method = (name: "psp" | "project" | "meeting") => ({
-    ...labels.method?.[name], summary: text(`method-${name}`, "summary"), full: section(`method-${name}`)["full"] ?? [],
+    ...labels.method?.[name],
+    summary: text(`method-${name}`, "summary"),
+    full: section(`method-${name}`)["full"] ?? [],
   });
   return {
     ...labels,
     hero: { ...labels.hero, invitation: text("hero", "invitation") },
     about: { ...labels.about, body: text("about", "body") },
-    chapters: { ecologia: chapter("ecologia"), bemviver: chapter("bemviver"), soberania: chapter("soberania"), conversa: chapter("conversa") },
-    method: { ...labels.method, intro: text("method", "intro"), psp: method("psp"), project: method("project"), meeting: method("meeting") },
+    chapters: {
+      ecologia: chapter("ecologia"),
+      bemviver: chapter("bemviver"),
+      soberania: chapter("soberania"),
+      conversa: chapter("conversa"),
+    },
+    method: {
+      ...labels.method,
+      intro: text("method", "intro"),
+      psp: method("psp"),
+      project: method("project"),
+      meeting: method("meeting"),
+    },
     blog: { ...labels.blog, intro: text("blog", "intro"), allIntro: text("blog", "allIntro") },
-    readings: { ...labels.readings, intro: text("readings", "intro"), disclaimer: text("readings", "disclaimer") },
+    readings: {
+      ...labels.readings,
+      intro: text("readings", "intro"),
+      disclaimer: text("readings", "disclaimer"),
+    },
   } as T & DeepPartial<Copy>;
 }

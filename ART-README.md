@@ -25,17 +25,17 @@ Place your files in `public/art/`. A file named `public/art/seed.webp` is refere
 
 ## Slot options
 
-| Option | What it changes |
-|---|---|
-| `layer` | Higher numbers appear in front. Text is above artwork at 10. |
-| `depth` | Scroll drift; 0 keeps it still. Negative values drift the other way. |
-| `position` | `top`, `left`, `right`, `bottom`, `width`, `height`, or `inset`; percentages relate to the scene. |
-| `rotate` | Rotation in degrees. |
-| `opacity` | 0 is invisible; 1 is fully visible. |
-| `tone` | `teal`, `terracotta`, `slate`, `forest`, `clay`, `ink`, `paper`. Colours are in the stylesheet. |
-| `blend` | A CSS blend mode, such as `multiply` or `screen`. |
-| `alt` | Description per language; `null` or omitted means decorative. |
-| `hideOnMobile` | Hides a busy layer on phones. |
+| Option         | What it changes                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| `layer`        | Higher numbers appear in front. Text is above artwork at 10.                                      |
+| `depth`        | Scroll drift; 0 keeps it still. Negative values drift the other way.                              |
+| `position`     | `top`, `left`, `right`, `bottom`, `width`, `height`, or `inset`; percentages relate to the scene. |
+| `rotate`       | Rotation in degrees.                                                                              |
+| `opacity`      | 0 is invisible; 1 is fully visible.                                                               |
+| `tone`         | `teal`, `terracotta`, `slate`, `forest`, `clay`, `ink`, `paper`. Colours are in the stylesheet.   |
+| `blend`        | A CSS blend mode, such as `multiply` or `screen`.                                                 |
+| `alt`          | Description per language; `null` or omitted means decorative.                                     |
+| `hideOnMobile` | Hides a busy layer on phones.                                                                     |
 
 SVG slots take `svg`, either inline markup or `/art/file.svg`. Inline `currentColor` uses the selected tone. External SVG files keep their own colours.
 

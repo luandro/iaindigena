@@ -4,8 +4,6 @@ Estas perguntas são um convite. Cada pessoa pode responder falando, desenhando,
 
 ## after
 
-
-
 ## questions
 
 Quem somos? O que trazemos para este encontro?

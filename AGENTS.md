@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,10 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
-
 ## Project architecture
+
 - Keep the invitation at `/` with shared site modules under `src/components/site`; only blog index and post reading use separate routes, to preserve a single storytelling experience.
 - Load markdown with Vite's eager raw import glob and strip raw HTML and unsafe URLs during rendering; posts work on static hosting without runtime filesystem access.
 - Enumerate every markdown slug in Vite prerender pages at build time; new posts receive their own static HTML after rebuilding.

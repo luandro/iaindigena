@@ -7,6 +7,7 @@ language: "pt"
 tags: ["Encontro", "Escuta"]
 sample: true
 ---
+
 Esta é uma **publicação de exemplo**, criada para apresentar o espaço de registros do projeto. Não relata uma atividade realizada.
 
 ## Um começo aberto
