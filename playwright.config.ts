@@ -2,23 +2,26 @@ import { defineConfig, devices } from "@playwright/test";
 
 // Serves the built Pages output. GH Pages serves the artifact at the domain
 // root but exposes it under /<repo>/, so we reproduce that mapping locally by
-// exposing .output/public behind an /iaindigena symlink served by python's
-// http.server (available on ubuntu runners and locally).
+// exposing .output/public behind an /iaindigena symlink in a fresh mktemp root,
+// served by python's http.server (available on ubuntu runners and locally).
+// The command refuses to start when the Pages build output is missing.
 export default defineConfig({
   testDir: "./e2e",
   timeout: 30_000,
   fullyParallel: true,
-  reporter: "list",
+  forbidOnly: !!process.env["CI"],
+  retries: process.env["CI"] ? 2 : 0,
+  reporter: process.env["CI"] ? [["github"], ["list"]] : "list",
   use: {
-    baseURL: "http://127.0.0.1:4173/iaindigena/",
-    trace: "on-first-retry",
+    baseURL: "http://127.0.0.1:4321/iaindigena/",
+    trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command:
-      "mkdir -p /tmp/iaindigena-pages-root && ln -sfn $(pwd)/.output/public /tmp/iaindigena-pages-root/iaindigena && python3 -m http.server 4173 --directory /tmp/iaindigena-pages-root",
-    url: "http://127.0.0.1:4173/iaindigena/",
-    reuseExistingServer: !process.env.CI,
+      'test -f .output/public/index.html || { echo "run bun run build:pages first" >&2; exit 1; }; root=$(mktemp -d) && ln -s "$PWD/.output/public" "$root/iaindigena" && exec python3 -m http.server 4321 --bind 127.0.0.1 --directory "$root"',
+    url: "http://127.0.0.1:4321/iaindigena/",
+    reuseExistingServer: !process.env["CI"],
     timeout: 30_000,
   },
 });

@@ -1,9 +1,10 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { ArtSlot } from "@/config/art";
 import { useI18n } from "@/content/i18n";
+import { withBase } from "@/lib/base-url";
 
 const imageUrl = (value: string) =>
-  value.startsWith("<svg") ? `data:image/svg+xml,${encodeURIComponent(value)}` : value;
+  value.startsWith("<svg") ? `data:image/svg+xml,${encodeURIComponent(value)}` : withBase(value);
 export function ArtLayer({ slot, className = "" }: { slot: ArtSlot; className?: string }) {
   const { lang } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
@@ -69,10 +70,10 @@ export function ArtLayer({ slot, className = "" }: { slot: ArtSlot; className?: 
         (slot.svg.startsWith("<svg") ? (
           <div className="svg-art" dangerouslySetInnerHTML={{ __html: slot.svg }} />
         ) : (
-          <img src={slot.svg} alt="" />
+          <img src={withBase(slot.svg)} alt="" />
         ))}
       {slot.kind === "photo" && (
-        <img src={slot.src} width={slot.width} height={slot.height} alt="" />
+        <img src={withBase(slot.src)} width={slot.width} height={slot.height} alt="" />
       )}
       {slot.kind === "video" && <CutoutVideo slot={slot} />}
     </div>
@@ -96,14 +97,16 @@ function CutoutVideo({ slot }: { slot: Extract<ArtSlot, { kind: "video" }> }) {
       loop
       muted
       playsInline
-      poster={slot.poster}
+      poster={slot.poster ? withBase(slot.poster) : undefined}
       style={{ mixBlendMode: slot.blendMethod === "alpha" ? "normal" : slot.blendMethod }}
     >
       {slot.sources.hevcAlpha && (
-        <source src={slot.sources.hevcAlpha} type='video/mp4; codecs="hvc1"' />
+        <source src={withBase(slot.sources.hevcAlpha)} type='video/mp4; codecs="hvc1"' />
       )}
-      {slot.sources.webmAlpha && <source src={slot.sources.webmAlpha} type="video/webm" />}
-      {slot.sources.mp4 && <source src={slot.sources.mp4} type="video/mp4" />}
+      {slot.sources.webmAlpha && (
+        <source src={withBase(slot.sources.webmAlpha)} type="video/webm" />
+      )}
+      {slot.sources.mp4 && <source src={withBase(slot.sources.mp4)} type="video/mp4" />}
     </video>
   );
 }

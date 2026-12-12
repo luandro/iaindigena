@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { posts, formatDate } from "@/content/blog";
 import { useI18n } from "@/content/i18n";
+import { withBase } from "@/lib/base-url";
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
@@ -60,7 +61,7 @@ function PostPage() {
         <p className="post-author">
           {t.blog.by} {post.author}
         </p>
-        {post.cover && <img className="post-image" src={post.cover} alt="" />}
+        {post.cover && <img className="post-image" src={withBase(post.cover)} alt="" />}
         <article
           lang={post.language}
           className="markdown-content"

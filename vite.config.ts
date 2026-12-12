@@ -13,7 +13,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // GitHub Pages project sites are served under /<repo>/ — the Pages CI sets
 // PAGES_BASE_PATH=/iaindigena so assets and links carry the prefix. Without it
 // (local dev, Lovable/cloudflare) the config is unchanged.
-const pagesBase = process.env["PAGES_BASE_PATH"];
+const pagesBase = process.env["PAGES_BASE_PATH"]?.replace(/\/+$/, "") || undefined;
 
 export default defineConfig({
   ...(pagesBase ? { vite: { base: `${pagesBase}/` } } : {}),

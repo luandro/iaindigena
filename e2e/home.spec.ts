@@ -1,12 +1,15 @@
 import { expect, test } from "@playwright/test";
 
 test("home page renders prerendered content with prefixed assets", async ({ page }) => {
-  const failed: string[] = [];
-  page.on("requestfailed", (r) => failed.push(r.url()));
-  await page.goto("./");
+  const bad: string[] = [];
+  page.on("requestfailed", (r) => bad.push(`failed ${r.url()}`));
+  page.on("response", (r) => {
+    if (r.status() >= 400) bad.push(`${r.status()} ${r.url()}`);
+  });
+  await page.goto("./", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle(/IA Indígena Soberana/);
-  // every stylesheet and script actually loads under the basepath
-  await expect.poll(() => failed.filter((u) => u.includes("/assets/"))).toEqual([]);
+  expect(bad).toEqual([]);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute("href", /^\/iaindigena\//);
 });
 
 test("blog index links to posts under the basepath", async ({ page }) => {
@@ -17,8 +20,12 @@ test("blog index links to posts under the basepath", async ({ page }) => {
 });
 
 test("client-side navigation to a post works under the basepath", async ({ page }) => {
-  await page.goto("./");
-  await page.locator('a[href*="/blog/"]').first().click();
-  await expect(page).toHaveURL(/\/blog\/[^/]+/);
-  await expect(page).toHaveTitle(/IA Indígena Soberana/);
+  await page.goto("./", { waitUntil: "networkidle" });
+  await page.evaluate(() => Object.assign(window, { __spa: true }));
+  const link = page.locator('a[href*="/blog/"]').first();
+  const title = (await link.locator("h3").innerText()).trim();
+  await link.click();
+  await expect(page).toHaveURL(/\/iaindigena\/blog\/[^/]+\/?$/);
+  await expect(page.locator("h1")).toHaveText(title);
+  expect(await page.evaluate(() => "__spa" in window)).toBe(true);
 });

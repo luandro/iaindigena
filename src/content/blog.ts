@@ -1,4 +1,5 @@
 import { marked, Renderer } from "marked";
+import { withBase } from "@/lib/base-url";
 export type Post = {
   slug: string;
   title: string;
@@ -16,12 +17,15 @@ renderer.html = () => "";
 renderer.link = function ({ href, tokens }) {
   const text = this.parser.parseInline(tokens);
   const safe = /^(https:\/\/|\/[^/]|#)/.test(href);
-  const escaped = href.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const escaped = withBase(href)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
   return safe ? `<a href="${escaped}" rel="noopener noreferrer">${text}</a>` : text;
 };
 renderer.image = ({ href, text }) =>
   /^\/(?!\/)/.test(href)
-    ? `<img src="${href.replace(/"/g, "&quot;").replace(/</g, "&lt;")}" alt="${text.replace(/"/g, "&quot;").replace(/</g, "&lt;")}" loading="lazy">`
+    ? `<img src="${withBase(href).replace(/"/g, "&quot;").replace(/</g, "&lt;")}" alt="${text.replace(/"/g, "&quot;").replace(/</g, "&lt;")}" loading="lazy">`
     : "";
 export function parsePost(source: string, slug: string): Post {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source);

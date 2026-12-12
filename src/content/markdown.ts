@@ -1,4 +1,5 @@
 import { marked, Renderer } from "marked";
+import { withBase } from "@/lib/base-url";
 
 const renderer = new Renderer();
 const escape = (value: string) =>
@@ -7,11 +8,13 @@ renderer.html = () => "";
 renderer.link = function ({ href, tokens }) {
   const text = this.parser.parseInline(tokens);
   return /^(https:\/\/|\/[^/]|#)/.test(href)
-    ? `<a href="${escape(href)}" rel="noopener noreferrer">${text}</a>`
+    ? `<a href="${escape(withBase(href))}" rel="noopener noreferrer">${text}</a>`
     : text;
 };
 renderer.image = ({ href, text }) =>
-  /^\/(?!\/)/.test(href) ? `<img src="${escape(href)}" alt="${escape(text)}" loading="lazy">` : "";
+  /^\/(?!\/)/.test(href)
+    ? `<img src="${escape(withBase(href))}" alt="${escape(text)}" loading="lazy">`
+    : "";
 
 /** Shared, browser-safe renderer: content cannot inject HTML or executable URLs. */
 export function renderMarkdown(source: string): string {
