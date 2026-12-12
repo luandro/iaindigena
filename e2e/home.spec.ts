@@ -11,7 +11,10 @@ test("home page renders prerendered content with prefixed assets", async ({ page
   await page.goto("./", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle(/IA Indígena Soberana/);
   expect(bad).toEqual([]);
-  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute("href", /^\/iaindigena\//);
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+    "href",
+    /^\/iaindigena\//,
+  );
   const unprefixed = await page.$$eval("a[href], img[src], source[src], video[poster]", (els) =>
     els
       .flatMap((e) => ["href", "src", "poster"].map((a) => e.getAttribute(a) ?? ""))
