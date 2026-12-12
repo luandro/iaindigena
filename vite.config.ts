@@ -23,6 +23,7 @@ export default defineConfig({
     server: { entry: "server" },
     ...(pagesBase ? { basepath: pagesBase } : {}),
     pages: [
+      { path: "/404" },
       { path: "/" },
       { path: "/blog" },
       ...readdirSync(new URL("./src/content/posts", import.meta.url))

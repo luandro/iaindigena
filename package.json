@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "build:pages": "PAGES_BASE_PATH=/iaindigena vite build",
+    "build:pages": "PAGES_BASE_PATH=/iaindigena vite build && cp .output/public/404/index.html .output/public/404.html",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
