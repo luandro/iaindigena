@@ -76,13 +76,12 @@ export const art = {
 
   /** Layers behind the opening title. */
   hero: [
-    { kind: "svg", svg: ph.blobA, tone: "teal", layer: 1, depth: 0.25, opacity: 0.9, position: { top: "-12%", right: "-14%", width: "62%" } },
-    { kind: "svg", svg: ph.blobB, tone: "terracotta", layer: 2, depth: 0.45, opacity: 0.85, position: { bottom: "-18%", left: "-12%", width: "44%" } },
-    { kind: "pattern", tile: ph.weaveTile, size: 40, tone: "forest", layer: 3, depth: 0.15, opacity: 0.22, position: { top: "18%", right: "4%", width: "38%", height: "44%" }, hideOnMobile: true },
-    { kind: "svg", svg: ph.ringLoose, tone: "slate", layer: 4, depth: -0.2, opacity: 0.7, position: { top: "8%", left: "6%", width: "18%" } },
-    // Stand-in for a cut-out photo (e.g. a seed, a hand, a woven piece). Replace with { kind: "photo", src: "/art/hero-cutout.webp", width, height }
-    { kind: "svg", svg: ph.seedCutout, tone: "clay", layer: 5, depth: 0.6, opacity: 1, rotate: 18, position: { bottom: "6%", right: "10%", width: "16%" }, hideOnMobile: true },
-    { kind: "svg", svg: ph.blobC, tone: "slate", layer: 2, depth: 0.35, opacity: 0.55, position: { top: "52%", left: "38%", width: "10%" } },
+    { kind: "svg", svg: ph.blobA, tone: "teal", layer: 1, depth: 0.25, opacity: 0.85, position: { top: "-6%", right: "-6%", width: "104%" } },
+    { kind: "svg", svg: ph.blobB, tone: "terracotta", layer: 2, depth: 0.45, opacity: 0.85, position: { bottom: "0", left: "-5%", width: "67%" } },
+    { kind: "pattern", tile: ph.weaveTile, size: 40, tone: "paper", layer: 3, depth: 0.15, opacity: 0.65, position: { top: "25%", right: "22%", width: "50%", height: "44%" }, hideOnMobile: true },
+    { kind: "svg", svg: ph.ringLoose, tone: "paper", layer: 4, depth: -0.2, opacity: 0.7, position: { top: "10%", left: "11%", width: "39%" } },
+    { kind: "svg", svg: ph.seedCutout, tone: "clay", layer: 5, depth: 0.6, opacity: 1, rotate: 18, position: { bottom: "12%", right: "24%", width: "25%" }, hideOnMobile: true },
+    { kind: "svg", svg: ph.blobC, tone: "slate", layer: 2, depth: 0.35, opacity: 0.55, position: { top: "55%", left: "12%", width: "21%" } },
   ] as ArtSlot[],
 
   /** Band between sections. */

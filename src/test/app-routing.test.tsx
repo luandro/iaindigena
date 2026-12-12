@@ -14,4 +14,9 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("matches the blog index and each post page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/blog").at(-1)?.routeId).toBe("/blog/");
+    expect(router.matchRoutes("/blog/escutar-primeiro").at(-1)?.routeId).toBe("/blog/$slug");
+  });
 });

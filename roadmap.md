@@ -1,6 +1,6 @@
 # Roadmap
-- [ ] Build the invitation, art layers, diagrams and language switcher.
-- [ ] Add markdown blog, samples, index and post pages.
-- [ ] Configure static output and write art/editor/hosting guides.
-- [ ] Verify desktop/mobile flows and tests.
-- [ ] Connect GitHub editor — waiting for repository name.
+- [x] Build the invitation, art layers, diagrams and language switcher.
+- [x] Add markdown blog, samples, index and post pages.
+- [x] Configure static output and write art/editor/hosting guides.
+- [x] Verify desktop/mobile flows and tests.
+- [ ] Connect GitHub editor — waiting for the project repository to be created and linked.
