@@ -1,0 +1,13 @@
+## summary
+
+Un trípode conceptual: Ecología de Saberes, Buen Vivir y principios de Soberanía en la producción y el uso de la Inteligencia Artificial.
+
+## full
+
+El proyecto IA Indígena Soberana basa su metodología en un trípode conceptual: la Ecología de Saberes, el concepto de Buen Vivir y principios de Soberanía relacionados con la producción y el uso de la Inteligencia Artificial.
+
+Como base metodológica, el concepto de Ecología de Saberes de Boaventura de Sousa Santos presenta la idea de que existen muchas maneras de conocer el mundo, y la ciencia es una de ellas, pero no la única (Santos, 2007). Aquí se plantea el principio de la diversidad de saberes, valores y necesidades, que pueden y deben guiar los procesos creativos; aun basados en el método científico, estos deben recurrir a otras necesidades, cosmologías, visiones del mundo, conocimientos y referencias de las comunidades tradicionales involucradas.
+
+De forma complementaria, los objetivos del proyecto se guían por el concepto de Buen Vivir, que nos invita a pensar en la vida comunitaria que deseamos, a partir de la diversidad de visiones del mundo, principalmente de sociedades y comunidades no hegemónicas u occidentales. Aplicado al desarrollo tecnológico, el concepto de Tecnologías para el Buen Vivir ocupa un lugar central, y el Manifiesto por el Buen Vivir Digital (INDIGENIA, 2024) es una inspiración para conversar sobre tecnologías digitales desde perspectivas indígenas y de comunidades tradicionales. Queda claro que una tecnología puede ayudar a enseñar una lengua o facilitar la comunicación, pero también puede crear dependencia, consumir recursos o cambiar relaciones importantes, lo que lleva a una reflexión constante y participativa sobre sus beneficios y sus límites.
+
+Por último, el concepto de soberanía en el universo de la Inteligencia Artificial está en el centro de los debates globales de nuestro tiempo y es objeto de reflexión constante, sobre todo cuando se trabaja con comunidades tradicionales. La IA es una tecnología que puede ser útil en muchos aspectos, pero también puede equivocarse, y no se puede pretender que sustituya el conocimiento humano tradicional en sus diversas formas, sobre todo en lo que respecta a las lenguas nativas y a sus hablantes, portadores de la ancestralidad de un pueblo. El espacio para definir quién puede usar la tecnología, de qué forma debe usarse, la gestión de los datos y la elección de qué debe o no utilizarse, entre otras reflexiones, debe garantizarse a la comunidad en cuestión, al participar en el desarrollo o al usar las tecnologías generadas en el proceso.
