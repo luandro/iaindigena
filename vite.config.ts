@@ -10,12 +10,25 @@
 import { readdirSync } from "node:fs";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// GitHub Pages project sites are served under /<repo>/ — the Pages CI sets
+// PAGES_BASE_PATH=/iaindigena so assets and links carry the prefix. Without it
+// (local dev, Lovable/cloudflare) the config is unchanged.
+const pagesBase = process.env["PAGES_BASE_PATH"];
+
 export default defineConfig({
+  ...(pagesBase ? { vite: { base: `${pagesBase}/` } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
-    pages: [{ path: "/" }, { path: "/blog" }, ...readdirSync(new URL("./src/content/posts", import.meta.url)).filter(file => file.endsWith(".md")).map(file => ({ path: `/blog/${file.replace(/\.md$/, "")}` }))],
+    ...(pagesBase ? { basepath: pagesBase } : {}),
+    pages: [
+      { path: "/" },
+      { path: "/blog" },
+      ...readdirSync(new URL("./src/content/posts", import.meta.url))
+        .filter((file) => file.endsWith(".md"))
+        .map((file) => ({ path: `/blog/${file.replace(/\.md$/, "")}` })),
+    ],
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
   },
 });
