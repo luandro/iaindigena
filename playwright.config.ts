@@ -19,7 +19,7 @@ export default defineConfig({
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
     command:
-      'test -f .output/public/index.html || { echo "run bun run build:pages first" >&2; exit 1; }; root=$(mktemp -d) && ln -s "$PWD/.output/public" "$root/iaindigena" && exec python3 -m http.server 4321 --bind 127.0.0.1 --directory "$root"',
+      'grep -q \'"/iaindigena/\' .output/public/index.html || { echo "run bun run build:pages first" >&2; exit 1; }; root=$(mktemp -d) && ln -s "$PWD/.output/public" "$root/iaindigena" && exec python3 -m http.server 4321 --bind 127.0.0.1 --directory "$root"',
     url: "http://127.0.0.1:4321/iaindigena/",
     reuseExistingServer: !process.env["CI"],
     timeout: 30_000,
