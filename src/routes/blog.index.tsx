@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/site/header";
 import { BlogList } from "@/components/site/blog-list";
+import { MarkdownCopy } from "@/components/site/markdown-copy";
 import { useI18n } from "@/content/i18n";
 import { orderedPosts, posts } from "@/content/blog";
 export const Route = createFileRoute("/blog/")({
@@ -33,7 +34,7 @@ function Blog() {
         </Link>
         <p className="eyebrow">IA Indígena Soberana</p>
         <h1>{t.blog.allTitle}</h1>
-        <p className="section-intro">{t.blog.allIntro}</p>
+        <MarkdownCopy className="section-intro" source={t.blog.allIntro} />
         <BlogList posts={orderedPosts(posts, lang)} />
       </main>
     </>

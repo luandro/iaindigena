@@ -5,6 +5,7 @@ import { Header } from "@/components/site/header";
 import { ArtLayer, ArtScene } from "@/components/site/art-layer";
 import { Diagram } from "@/components/site/diagram";
 import { BlogList } from "@/components/site/blog-list";
+import { MarkdownCopy } from "@/components/site/markdown-copy";
 import { Button } from "@/components/ui/button";
 import { art } from "@/config/art";
 import { chapterOrder, chapterDiagram } from "@/config/diagrams";
@@ -34,7 +35,7 @@ function MethodRow({ block, number }: { block: MethodBlock; number: string }) {
       <span className="row-number">{number}</span>
       <div>
         <h3>{block.title}</h3>
-        <p>{block.summary}</p>
+        <MarkdownCopy source={block.summary} />
         <Button
           variant="link"
           className="read-more"
@@ -46,9 +47,7 @@ function MethodRow({ block, number }: { block: MethodBlock; number: string }) {
           {open ? <Minus /> : <Plus />}
         </Button>
         <div id={id} hidden={!open} className="method-full">
-          {block.full.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          <MarkdownCopy source={block.full.join("\n\n")} />
         </div>
       </div>
     </article>
@@ -72,7 +71,7 @@ function Index() {
             <h1 id="invitation-title">{t.hero.title}</h1>
             <p className="hero-project">{t.hero.project}</p>
             <p className="hero-subtitle">{t.hero.subtitle}</p>
-            <p className="hero-invitation">{t.hero.invitation}</p>
+            <MarkdownCopy className="hero-invitation" source={t.hero.invitation} />
             <a className="scroll-invitation" href="#about">
               <span className="scroll-icon">
                 <ArrowDown size={19} />
@@ -91,7 +90,7 @@ function Index() {
               <p className="eyebrow">Portal sem Porteiras</p>
               <h2>{t.about.title}</h2>
             </div>
-            <p className="about-copy">{t.about.body}</p>
+            <MarkdownCopy className="about-copy" source={t.about.body} />
           </div>
         </section>
         <div className="pattern-divider">
@@ -115,23 +114,19 @@ function Index() {
                   </div>
                   <div className="chapter-body">
                     <div className="body-copy">
-                      {chapter.before.map((p, j) => (
-                        <p key={j}>{p}</p>
-                      ))}
+                      <MarkdownCopy source={chapter.before.join("\n\n")} />
                     </div>
                     {diagram && <Diagram id={diagram} />}
                     <div className="body-copy">
-                      {chapter.after.map((p, j) => (
-                        <p key={j}>{p}</p>
-                      ))}
+                      <MarkdownCopy source={chapter.after.join("\n\n")} />
                     </div>
                     <div className="questions">
                       <p className="eyebrow">{t.questionsLabel}</p>
-                      {chapter.questions.map((q, j) => (
-                        <p key={j}>{q}</p>
-                      ))}
+                      <MarkdownCopy source={chapter.questions.join("\n\n")} />
                     </div>
-                    {chapter.closing && <p className="closing-copy">{chapter.closing}</p>}
+                    {chapter.closing && (
+                      <MarkdownCopy className="closing-copy" source={chapter.closing} />
+                    )}
                   </div>
                 </div>
               </section>
@@ -143,7 +138,7 @@ function Index() {
           <div className="section-inner">
             <p className="eyebrow">PSP · IA Indígena Soberana</p>
             <h2>{t.method.title}</h2>
-            <p className="section-intro">{t.method.intro}</p>
+            <MarkdownCopy className="section-intro" source={t.method.intro} />
             <div className="method-list">
               <MethodRow number="01" block={t.method.psp} />
               <MethodRow number="02" block={t.method.project} />
@@ -156,7 +151,7 @@ function Index() {
             <div className="section-title-row">
               <div>
                 <h2>{t.blog.title}</h2>
-                <p className="section-intro">{t.blog.intro}</p>
+                <MarkdownCopy className="section-intro" source={t.blog.intro} />
               </div>
               <Button asChild variant="link">
                 <Link to="/blog">
@@ -171,7 +166,7 @@ function Index() {
         <section id="readings" className="readings-section section-shell">
           <div className="section-inner">
             <h2>{t.readings.title}</h2>
-            <p className="section-intro">{t.readings.intro}</p>
+            <MarkdownCopy className="section-intro" source={t.readings.intro} />
             <div className="readings-list">
               {t.readings.items.map((r, i) => (
                 <article className="reading" key={i}>
@@ -196,7 +191,7 @@ function Index() {
                 </article>
               ))}
             </div>
-            <p className="disclaimer">{t.readings.disclaimer}</p>
+            <MarkdownCopy className="disclaimer" source={t.readings.disclaimer} />
             {t.reviewNote && <p className="review-note">{t.reviewNote}</p>}
           </div>
         </section>

@@ -30,7 +30,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
   }, [lang]);
 
   const setLang = useCallback((code: string) => {

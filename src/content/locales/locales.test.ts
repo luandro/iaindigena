@@ -6,6 +6,8 @@ describe("Community language choices", () => {
     expect(enabledLocales().map((l) => l.code)).toEqual(["pt", "en", "es"]);
   });
   it("follows the browser language and falls back to Portuguese", () => {
+    expect(pickLocale(["pt-BR", "en-US"])).toBe("pt");
+    expect(pickLocale(["en-US", "pt-BR"])).toBe("en");
     expect(pickLocale(["es-MX", "en"])).toBe("es");
     expect(pickLocale(["yrl"])).toBe("pt");
   });

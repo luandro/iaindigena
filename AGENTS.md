@@ -35,6 +35,8 @@ use the editor.
 
 - Keep the invitation at `/` with shared site modules under `src/components/site`; only blog index and post reading use separate routes, to preserve a single storytelling experience.
 - Load markdown with Vite's eager raw import glob and strip raw HTML and unsafe URLs during rendering; posts work on static hosting without runtime filesystem access.
+- Store invitation prose in per-section locale Markdown files with stable section keys and section-level source fallback; keep UI labels and diagram/citation contracts typed so translating prose cannot change layout.
+- Render narrative and blog Markdown through the same safe, base-path-aware renderer so local links work on independent static hosting.
 - Enumerate every markdown slug in Vite prerender pages at build time; new posts receive their own static HTML after rebuilding.
 - Keep art placement, tones and motion depth in the typed art config, not selector overrides, so replacing artwork never requires component changes.
 - Bundle fonts from local packages; the public reading experience needs no external font or content service.

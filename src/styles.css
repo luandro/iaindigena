@@ -492,12 +492,12 @@ h2 {
   color: var(--terracotta);
   margin-bottom: 12px;
 }
-.questions > p:not(.eyebrow) {
+.questions .narrative-copy {
   font-family: var(--font-display);
   font-size: 25px;
   line-height: 1.5;
 }
-.questions > p + p:not(.eyebrow) {
+.questions .narrative-copy > p + p {
   margin-top: 12px;
 }
 .closing-copy {
@@ -791,6 +791,26 @@ h2 {
 .markdown-content img {
   max-width: 100%;
 }
+.narrative-copy > * + * {
+  margin-top: 20px;
+}
+.narrative-copy a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.narrative-copy img {
+  max-width: 100%;
+  height: auto;
+}
+.narrative-copy blockquote {
+  border-left: 2px solid var(--terracotta);
+  padding-left: 20px;
+  margin-inline: 0;
+}
+.narrative-copy ul,
+.narrative-copy ol {
+  padding-left: 24px;
+}
 @media (min-width: 1500px) {
   .hero {
     min-height: 720px;
@@ -977,7 +997,7 @@ h2 {
   .questions {
     padding-left: 20px;
   }
-  .questions > p:not(.eyebrow) {
+  .questions .narrative-copy {
     font-size: 23px;
   }
   .method-section,

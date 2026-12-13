@@ -45,7 +45,37 @@ Choose the editor's supported GitHub sign-in method with the team. If token-base
 
 ## Languages
 
-Portuguese is the source in `src/content/locales/pt.ts`. English and Spanish are drafts requiring human review. To add a community translation, copy `indigena-modelo.ts`, fill in approved text, register a real language code in `locales/index.ts`, and enable it only with the community's agreement. Missing or blank text falls back to Portuguese. The browser language is used unless a visitor chooses another enabled language.
+### Narrative text: edit Markdown
+
+Invitation prose lives in `src/content/narrative/pt-br/` (Brazilian Portuguese source), `en/` (English draft) and `es/` (Spanish draft). Each language has the same 12 files: `hero`, `about`, the four chapter names, `method`, the three `method-*` files, `blog`, and `readings`. All English and Spanish narrative translations are supplied and still need human review.
+
+Open the corresponding `.md` file to edit or translate the prose. Keep its `##` section names unchanged; they are invisible placement labels, not headings visitors see. For example, a chapter uses:
+
+```md
+## before
+
+An opening paragraph with **emphasis**.
+
+## after
+
+A reflection after the diagram.
+
+## questions
+
+A question to think about together?
+```
+
+Use normal Markdown paragraphs, emphasis, lists, blockquotes and links inside each section. Add visible subheadings with `###`. There is no YAML frontmatter in invitation files. Questions remain read-only and do not collect answers. Raw HTML and unsafe URLs are discarded, and images must be local.
+
+To translate, copy a source file into the target language folder using the same filename and section names, then replace only its prose. Missing files, missing sections and blank sections fall back to the Portuguese source, independently of other sections. A partially translated chapter can therefore retain Portuguese questions. An empty section cannot hide source text. Source sections that are intentionally empty, such as `conversa`'s `after`, remain empty.
+
+### Structured text: keep the existing typed labels
+
+Navigation, buttons, accessibility labels, metadata, visible titles, diagram cards and citation records stay in `src/content/locales/*.ts`; art and icon bindings stay in configuration. This is the agreed narrative-Markdown approach, not a claim that every label is Markdown. Blog post text and metadata remain in their existing Markdown files.
+
+To add a community translation, copy `indigena-modelo.ts` for the labels and add approved Markdown under `src/content/narrative/<language-code>/`. Import `withNarrative` from `../narrative` and wrap the label dictionary with `withNarrative("<language-code>", dictionary)`, then register the real language code in `locales/index.ts`. Enable it only with the community's agreement. Missing or blank labels also fall back to Portuguese.
+
+The browser's ordered language preferences select the first enabled match (`pt-BR` → Portuguese, `en-US` → English); unsupported languages fall back to Portuguese. A saved manual choice wins on later visits. The invitation stays at `/`: static HTML starts in Portuguese, then the browser applies the selected language after loading. No translation service, external request or language-specific URL is introduced. Rebuild after editing Markdown to update the static export.
 
 ## Publishing and community hosting
 

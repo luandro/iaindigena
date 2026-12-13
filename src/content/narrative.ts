@@ -5,6 +5,19 @@ const files = import.meta.glob<string>("./narrative/*/*.md", {
   import: "default",
   eager: true,
 });
+const sectionKeys = new Set([
+  "invitation",
+  "body",
+  "before",
+  "after",
+  "questions",
+  "closing",
+  "summary",
+  "full",
+  "intro",
+  "allIntro",
+  "disclaimer",
+]);
 
 /** Stable section names are independent of translated visible headings. */
 export function parseNarrative(source: string): Record<string, string[]> {
@@ -22,7 +35,7 @@ export function parseNarrative(source: string): Record<string, string[]> {
   };
   for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
     const heading = /^## ([a-z][a-zA-Z]*)\s*$/.exec(line);
-    if (heading?.[1]) {
+    if (heading?.[1] && sectionKeys.has(heading[1])) {
       flush();
       key = heading[1];
       if (Object.hasOwn(sections, key)) throw new Error(`Duplicate narrative section: ${key}`);
@@ -36,8 +49,12 @@ export function narrativeSections(locale: string, name: string): Record<string, 
   const basePath = `./narrative/pt-br/${name}.md`;
   const baseSource = files[basePath];
   if (baseSource === undefined) throw new Error(`Missing Portuguese narrative: ${name}`);
-  const base = parseNarrative(baseSource);
   const translated = files[`./narrative/${locale === "pt" ? "pt-br" : locale}/${name}.md`];
+  return mergeNarrative(baseSource, translated);
+}
+
+export function mergeNarrative(baseSource: string, translated?: string): Record<string, string[]> {
+  const base = parseNarrative(baseSource);
   if (translated === undefined) return base;
   const result = { ...base };
   for (const [key, blocks] of Object.entries(parseNarrative(translated))) {
