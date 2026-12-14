@@ -26,6 +26,7 @@ export default defineConfig({
       { path: "/404" },
       { path: "/" },
       { path: "/blog" },
+      { path: "/sitemap.xml" },
       ...readdirSync(new URL("./src/content/posts", import.meta.url))
         .filter((file) => file.endsWith(".md"))
         .map((file) => ({ path: `/blog/${file.replace(/\.md$/, "")}` })),

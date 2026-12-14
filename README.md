@@ -16,4 +16,4 @@ bun run test
 
 Built with TanStack Start, React, TypeScript and Tailwind CSS. Fonts and placeholder artwork are bundled locally. No visitor login or database is required.
 
-The public invitation lives at `/`; blog index at `/blog`; each post at `/blog/<filename>`.
+The public invitation lives at `/`; blog index at `/blog`; each post at `/blog/<filename>`. Canonical URLs and `/sitemap.xml` use the public site origin, with post publication dates as their `lastmod` values.

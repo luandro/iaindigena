@@ -14,7 +14,7 @@ export function BlogList({ posts }: { posts: Post[] }) {
         <Link className="blog-card" key={post.slug} to="/blog/$slug" params={{ slug: post.slug }}>
           <div className={`blog-cover blog-cover-${i % 3}`}>
             {post.cover ? (
-              <img src={withBase(post.cover)} alt="" loading="lazy" />
+              <img src={withBase(post.cover)} alt={post.coverAlt || post.title} loading="lazy" />
             ) : (
               <>
                 <ArtLayer slot={art.blogFallback} />

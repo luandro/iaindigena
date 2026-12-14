@@ -28,6 +28,15 @@ describe("Static markdown blog", () => {
       ),
     ).toEqual(["pt"]);
   });
+  it("keeps cover descriptions and share-ready images in post metadata", () => {
+    const post = parsePost(
+      '---\ntitle: "Test"\ndate: "2026-12-01"\ncover: "/uploads/cover.webp"\ncoverAlt: "A community gathering"\nshareImage: "/uploads/share.jpg"\nshareImageAlt: "Invitation artwork"\n---\nA record.',
+      "test",
+    );
+    expect(post.coverAlt).toBe("A community gathering");
+    expect(post.shareImage).toBe("/uploads/share.jpg");
+    expect(post.shareImageAlt).toBe("Invitation artwork");
+  });
   it("does not execute raw HTML or unsafe links from markdown", () => {
     const post = parsePost(
       '---\ntitle: "Test"\ndate: "2026-12-01"\n---\n<script>alert(1)</script>\n\n[bad](javascript:alert%281%29)\n\n[<img src=x onerror=alert(1)>](https://example.org)',

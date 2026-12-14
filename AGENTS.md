@@ -38,6 +38,7 @@ use the editor.
 - Store invitation prose in per-section locale Markdown files with stable section keys and section-level source fallback; keep UI labels and diagram/citation contracts typed so translating prose cannot change layout.
 - Render narrative and blog Markdown through the same safe, base-path-aware renderer so local links work on independent static hosting.
 - Enumerate every markdown slug in Vite prerender pages at build time; new posts receive their own static HTML after rebuilding.
+- Derive sitemap URLs from router inclusion decisions plus the local post collection; use page-specific publication dates or omit `lastmod`, and keep canonical URLs on the public origin rather than preview or base-path addresses.
 - Keep art placement, tones and motion depth in the typed art config, not selector overrides, so replacing artwork never requires component changes.
 - Bundle fonts from local packages; the public reading experience needs no external font or content service.
 - Keep GitHub post editing in the project's future synced repository, not a separate content repository; this keeps static builds and source in one revision history.

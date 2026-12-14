@@ -23,6 +23,9 @@ author: "Equipe PSP"
 language: "pt"
 tags: ["Encontro", "Território"]
 cover: "/uploads/conversa.webp"
+coverAlt: "Pessoas reunidas em roda durante uma conversa comunitária"
+shareImage: "/uploads/conversa-social.png"
+shareImageAlt: "Encontro comunitário do projeto IA Indígena Soberana"
 sample: false
 ---
 
@@ -33,7 +36,7 @@ O texto da publicação começa aqui.
 Podemos usar **negrito**, listas e citações.
 ```
 
-Keep metadata strings quoted and tags in the shown JSON-array form. Use an ISO date (`YYYY-MM-DD`). Upload cover photos to `public/uploads`; omit `cover` if there is none. Keep images local. Raw HTML and unsafe links are intentionally discarded. Do not include confidential knowledge or images without permission.
+Keep metadata strings quoted and tags in the shown JSON-array form. Use an ISO date (`YYYY-MM-DD`). Upload cover photos to `public/uploads`; omit `cover` if there is none. `coverAlt` describes the cover for screen readers and image search. For a custom shared-link preview, add a separate `shareImage` cropped to exactly 1200×630 pixels plus `shareImageAlt`; an ordinary unsized cover is deliberately not used as a social preview. Omit both share fields when there is no prepared image. Keep images local. Raw HTML and unsafe links are intentionally discarded. Do not include confidential knowledge or images without permission.
 
 The homepage shows the newest six posts. The blog lists all posts, newest first. Posts matching the chosen language appear first as a collection; when none exist, Portuguese posts are shown in their original language. This does not automatically translate blog entries.
 
@@ -84,6 +87,8 @@ After a post change, rebuild the site; the blog is not a live database. In Lovab
 - `index.html`
 - `blog/index.html`
 - `blog/<each-post-slug>/index.html`
+- `sitemap.xml` listing the invitation, blog index and every post
+- `social-card.jpg`, the 1200×630 home sharing image
 - bundled assets including local fonts, media, JavaScript and CSS
 
 Serve the complete client output through a static HTTP server with directory-index support; do not open files through `file://`. For example, use `python3 -m http.server 8000 --directory dist/client`. No Node server, secrets or database should be needed for this exported public site. The repository, dependencies and build toolchain are needed to rebuild; install those before going offline.

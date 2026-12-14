@@ -54,9 +54,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Sitewide defaults only. Each content route, / included, sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
@@ -70,6 +70,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Encontro de saberes — Associação Portal sem Porteiras",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "IA Indígena Soberana" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

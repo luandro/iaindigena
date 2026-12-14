@@ -5,7 +5,12 @@ import { BlogList } from "@/components/site/blog-list";
 import { MarkdownCopy } from "@/components/site/markdown-copy";
 import { useI18n } from "@/content/i18n";
 import { orderedPosts, posts } from "@/content/blog";
+import { breadcrumbJsonLd, jsonLd, publicUrl, SITE_NAME } from "@/lib/seo";
+
+const blogUrl = publicUrl("/blog");
+
 export const Route = createFileRoute("/blog/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Blog — IA Indígena Soberana" },
@@ -17,7 +22,30 @@ export const Route = createFileRoute("/blog/")({
       { property: "og:title", content: "Blog — IA Indígena Soberana" },
       { property: "og:description", content: "Notícias e registros do caminho do projeto." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: blogUrl },
       { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "canonical", href: blogUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd({
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: `Blog — ${SITE_NAME}`,
+          url: blogUrl,
+          inLanguage: "pt-BR",
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: jsonLd(
+          breadcrumbJsonLd([
+            { name: SITE_NAME, path: "/" },
+            { name: "Blog", path: "/blog" },
+          ]),
+        ),
+      },
     ],
   }),
   component: Blog,

@@ -9,6 +9,10 @@ export type Post = {
   tags: string[];
   sample: boolean;
   cover: string;
+  coverAlt: string;
+  /** Optional 1200×630 social image; never tag an unsized cover as a share image. */
+  shareImage: string;
+  shareImageAlt: string;
   html: string;
 };
 export function parsePost(source: string, slug: string): Post {
@@ -42,6 +46,9 @@ export function parsePost(source: string, slug: string): Post {
       : [],
     sample: meta["sample"] === true,
     cover: string("cover"),
+    coverAlt: string("coverAlt"),
+    shareImage: string("shareImage"),
+    shareImageAlt: string("shareImageAlt"),
     html: renderMarkdown(match[2]),
   };
 }

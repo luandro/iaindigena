@@ -13,7 +13,13 @@ import { useI18n } from "@/content/i18n";
 import { pt } from "@/content/locales/pt";
 import { orderedPosts, posts } from "@/content/blog";
 import type { MethodBlock } from "@/content/types";
+import { jsonLd, ORGANIZATION_NAME, publicUrl, SITE_NAME } from "@/lib/seo";
+
+const homeUrl = publicUrl("/");
+const homeShareImage = publicUrl("/social-card.jpg");
+
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: pt.meta.title },
@@ -21,7 +27,40 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: pt.meta.title },
       { property: "og:description", content: pt.meta.description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: homeUrl },
+      { property: "og:image", content: homeShareImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: pt.meta.title },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: homeShareImage },
+    ],
+    links: [{ rel: "canonical", href: homeUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: jsonLd({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": publicUrl("/#organization"),
+              name: ORGANIZATION_NAME,
+              url: homeUrl,
+              description: pt.meta.description,
+            },
+            {
+              "@type": "WebSite",
+              "@id": publicUrl("/#website"),
+              name: SITE_NAME,
+              url: homeUrl,
+              description: pt.meta.description,
+              inLanguage: "pt-BR",
+              publisher: { "@id": publicUrl("/#organization") },
+            },
+          ],
+        }),
+      },
     ],
   }),
   component: Index,
