@@ -14,6 +14,7 @@ import { pt } from "@/content/locales/pt";
 import { orderedPosts, posts } from "@/content/blog";
 import type { MethodBlock } from "@/content/types";
 import { jsonLd, ORGANIZATION_NAME, publicUrl, SITE_NAME } from "@/lib/seo";
+import { gathering } from "@/config/event";
 
 const homeUrl = publicUrl("/");
 const homeShareImage = publicUrl("/social-card.jpg");
@@ -57,6 +58,30 @@ export const Route = createFileRoute("/")({
               description: pt.meta.description,
               inLanguage: "pt-BR",
               publisher: { "@id": publicUrl("/#organization") },
+            },
+            {
+              "@type": "Event",
+              "@id": publicUrl("/#event"),
+              name: pt.meta.title,
+              description: pt.meta.description,
+              url: homeUrl,
+              image: homeShareImage,
+              startDate: gathering.startDate,
+              endDate: gathering.endDate,
+              eventStatus: "https://schema.org/EventScheduled",
+              eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+              inLanguage: "pt-BR",
+              location: {
+                "@type": "Place",
+                name: gathering.place,
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: gathering.locality,
+                  addressRegion: gathering.region,
+                  addressCountry: gathering.country,
+                },
+              },
+              organizer: { "@id": publicUrl("/#organization") },
             },
           ],
         }),
@@ -110,6 +135,7 @@ function Index() {
             <h1 id="invitation-title">{t.hero.title}</h1>
             <p className="hero-project">{t.hero.project}</p>
             <p className="hero-subtitle">{t.hero.subtitle}</p>
+            <p className="hero-when">{t.hero.when}</p>
             <MarkdownCopy className="hero-invitation" source={t.hero.invitation} />
             <a className="scroll-invitation" href="#about">
               <span className="scroll-icon">
