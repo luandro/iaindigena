@@ -1,19 +1,8 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-import type { Copy } from "./types";
+import { useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DEFAULT_LOCALE, getCopy, pickLocale } from "./locales";
+import { I18nContext, type I18nContextValue } from "./i18n-context";
 
 const STORAGE_KEY = "psp-lang";
-
-type Ctx = { lang: string; t: Copy; setLang: (code: string) => void };
-const I18nContext = createContext<Ctx | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   // Static HTML is rendered in Portuguese; the browser's language is applied after load.
@@ -46,7 +35,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
-export function useI18n(): Ctx {
+export function useI18n(): I18nContextValue {
   const ctx = useContext(I18nContext);
   if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
   return ctx;

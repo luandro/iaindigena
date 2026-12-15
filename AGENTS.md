@@ -42,3 +42,4 @@ use the editor.
 - Keep art placement, tones and motion depth in the typed art config, not selector overrides, so replacing artwork never requires component changes.
 - Bundle fonts from local packages; the public reading experience needs no external font or content service.
 - Keep GitHub post editing in the project's future synced repository, not a separate content repository; this keeps static builds and source in one revision history.
+- Keep the i18n React context in its dependency-free `i18n-context.ts` module so translation hot updates cannot replace the context identity shared by the provider and route consumers.
