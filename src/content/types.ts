@@ -34,6 +34,8 @@ export type Copy = {
     title: string;
     project: string;
     subtitle: string;
+    /** Dates and place of the gathering, shown under the subtitle. */
+    when: string;
     invitation: string;
     scrollHint: string;
   };

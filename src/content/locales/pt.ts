@@ -22,6 +22,7 @@ export const pt: Copy = withNarrative("pt", {
     title: "Encontro de saberes",
     project: "Projeto IA Indígena Soberana",
     subtitle: "Inteligência artificial local, soberania indígena e Bem Viver",
+    when: "31 de janeiro a 4 de fevereiro de 2027 · Ilha de Cotijuba, Belém (PA)",
     scrollHint: "Role para começar",
   },
   about: {

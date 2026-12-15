@@ -7,5 +7,5 @@
 - [x] Configure static output and write art/editor/hosting guides.
 - [x] Verify desktop/mobile flows and tests.
 - [x] Add canonical URLs, structured data, social sharing and a post-aware sitemap; configure static prerendering and verify preview responses.
-- [ ] Add Event structured data — waiting for a confirmed gathering date and location.
+- [x] Add Event structured data and the gathering's dates and place (31/01 to 04/02/2027, Ilha de Cotijuba, Belém), kept in `src/config/event.ts`.
 - [ ] Connect GitHub editor — waiting for repository details and editor sign-in setup; Git sync is managed in Lovable.
