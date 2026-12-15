@@ -23,7 +23,7 @@ export const en: DeepPartial<Copy> = withNarrative("en", {
     title: "Gathering of knowledges",
     project: "Sovereign Indigenous AI Project",
     subtitle: "Local artificial intelligence, Indigenous sovereignty and Buen Vivir (Good Living)",
-    when: "January 31 to February 4, 2027 · Cotijuba Island, Belém (Pará, Brazil)",
+    when: "February 1 to 4, 2027 · Cotijuba Island, Belém (Pará, Brazil)",
     scrollHint: "Scroll to begin",
   },
   about: {

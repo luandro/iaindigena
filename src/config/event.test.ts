@@ -3,6 +3,10 @@ import { gathering } from "./event";
 import { LOCALES } from "@/content/locales";
 
 describe("Gathering dates and place", () => {
+  it("uses the confirmed dates of 1–4 February 2027", () => {
+    expect(gathering.startDate).toBe("2027-02-01");
+    expect(gathering.endDate).toBe("2027-02-04");
+  });
   it("uses valid ISO dates that end on or after the start", () => {
     const start = new Date(`${gathering.startDate}T00:00:00Z`);
     const end = new Date(`${gathering.endDate}T00:00:00Z`);

@@ -5,8 +5,8 @@
  * must be made there too; event.test.ts fails if the days or the year drift apart.
  */
 export const gathering = {
-  /** First day of the gathering (participants arrive the day before). */
-  startDate: "2027-01-31",
+  /** First day of the gathering. */
+  startDate: "2027-02-01",
   /** Last day of the gathering. */
   endDate: "2027-02-04",
   place: "Ilha de Cotijuba",
