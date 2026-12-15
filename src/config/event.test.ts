@@ -15,4 +15,15 @@ describe("Gathering dates and place", () => {
       expect(locale.dict.hero?.when).toContain("Cotijuba");
     }
   });
+  it("shows the same days and year as the config in every enabled language", () => {
+    const [startYear, , startDay] = gathering.startDate.split("-").map(Number);
+    const [endYear, , endDay] = gathering.endDate.split("-").map(Number);
+    for (const locale of LOCALES.filter((l) => l.enabled)) {
+      const when = locale.dict.hero?.when ?? "";
+      expect(when).toMatch(new RegExp(`\\b${startDay}\\b`));
+      expect(when).toMatch(new RegExp(`\\b${endDay}\\b`));
+      expect(when).toContain(String(startYear));
+      expect(when).toContain(String(endYear));
+    }
+  });
 });

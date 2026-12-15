@@ -1,6 +1,8 @@
 /**
  * The first gathering's dates and place, as the project team set them.
- * Change them here: the hero line in each language and the Event structured data read from this file.
+ * The Event structured data reads from this file. The hero line is written out in each
+ * language (`hero.when` in src/content/locales/pt.ts, en.ts and es.ts), so a change here
+ * must be made there too; event.test.ts fails if the days or the year drift apart.
  */
 export const gathering = {
   /** First day of the gathering (participants arrive the day before). */
